@@ -14,7 +14,9 @@
     "lint": "run-s \"lint:*\"",
     "lint:oxlint": "oxlint . --fix",
     "lint:eslint": "eslint . --fix --cache",
-    "format": "prettier --write --experimental-cli src/ tests/"
+    "check:lint": "oxlint . && eslint .",
+    "format": "prettier --write --experimental-cli .",
+    "check:format": "prettier --check ."
   },
   "dependencies": {
     "pinia": "^4.1.0",
