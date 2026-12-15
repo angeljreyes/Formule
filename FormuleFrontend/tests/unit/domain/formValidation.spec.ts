@@ -22,7 +22,7 @@ import {
   options,
   or,
   showIf,
-} from './helpers/builders';
+} from '../helpers/builders';
 
 function codes(errors: DefinitionError[]): DefinitionErrorCode[] {
   return errors.map((error) => error.code);

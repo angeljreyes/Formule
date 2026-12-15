@@ -10,7 +10,7 @@ import {
   cmp,
   deepFreeze,
   showIf,
-} from './helpers/builders';
+} from '../helpers/builders';
 
 /**
  * Encuesta de ejemplo:

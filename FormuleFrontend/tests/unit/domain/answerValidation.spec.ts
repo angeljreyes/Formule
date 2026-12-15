@@ -8,7 +8,7 @@ import {
   aSingleChoiceQuestion,
   aTextQuestion,
   deepFreeze,
-} from './helpers/builders';
+} from '../helpers/builders';
 
 function codes(errors: AnswerError[]): AnswerErrorCode[] {
   return errors.map((error) => error.code);
