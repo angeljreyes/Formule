@@ -1,0 +1,179 @@
+/*
+ * Controles compartidos por varios componentes de respuesta: campos de texto, filas de opción
+ * (radio y checkbox) y botones.
+ */
+
+/* Campos de texto y fecha */
+.field {
+  display: block;
+  width: 100%;
+  padding: 0.75rem 0.95rem;
+  background: var(--mantle);
+  border: 1px solid var(--surface0);
+  border-radius: var(--radius);
+  line-height: 1.5;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.field:hover {
+  border-color: var(--surface1);
+}
+
+.field:focus {
+  outline: none;
+  border-color: var(--mauve);
+  box-shadow: 0 0 0 3px var(--mauve-ring);
+}
+
+.field[aria-invalid='true'] {
+  border-color: var(--red);
+}
+
+.field[aria-invalid='true']:focus {
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--red) 25%, transparent);
+}
+
+.field::placeholder {
+  color: var(--overlay);
+}
+
+/* Filas de opción: la fila entera es el área de clic. */
+.choice-list {
+  display: grid;
+  gap: 0.125rem;
+  margin-inline: -0.8rem;
+}
+
+.choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.choice:hover {
+  background: var(--mantle);
+}
+
+.choice:has(:checked) {
+  background: var(--mauve-tint);
+}
+
+.choice:has(:focus-visible) {
+  outline: 2px solid var(--mauve);
+  outline-offset: -2px;
+}
+
+.choice:has(:disabled) {
+  cursor: not-allowed;
+  color: var(--overlay);
+}
+
+.choice:has(:disabled):hover {
+  background: none;
+}
+
+.choice-control {
+  appearance: none;
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  /* Centra el control con la primera línea de texto. */
+  margin: calc((1.6em - 1.15rem) / 2) 0 0;
+  border: 1.5px solid var(--overlay);
+  background: var(--base);
+  cursor: inherit;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.choice-control:focus-visible {
+  outline: none;
+}
+
+.choice-control[type='radio'] {
+  border-radius: 50%;
+}
+
+.choice-control[type='radio']:checked {
+  border-color: var(--mauve);
+  box-shadow: inset 0 0 0 0.22rem var(--base);
+  background: var(--mauve);
+}
+
+.choice-control[type='checkbox'] {
+  border-radius: 0.3rem;
+}
+
+.choice-control[type='checkbox']:checked {
+  border-color: var(--mauve);
+  background: var(--mauve)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / 0.85rem no-repeat;
+}
+
+@media (prefers-color-scheme: dark) {
+  .choice-control[type='checkbox']:checked {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23121114' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+}
+
+.choice-control:disabled {
+  border-color: var(--surface1);
+  background: var(--mantle);
+}
+
+/* Botones */
+.button-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem 1.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--mauve);
+  color: var(--on-accent);
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    transform 100ms ease;
+}
+
+.button-primary:hover {
+  background: color-mix(in oklab, var(--mauve) 88%, var(--text));
+}
+
+.button-primary:active {
+  transform: translateY(1px);
+}
+
+.button-primary:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.link-button {
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  color: var(--subtext);
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-decoration-color: var(--surface1);
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.link-button:hover {
+  color: var(--text);
+  text-decoration-color: currentColor;
+}
