@@ -1,5 +1,5 @@
 /*
- * Tokens, reset y tipografía base. La paleta parte de Catppuccin Latte (claro) y Mocha (oscuro),
+ * Tokens, reset y tipografía base (Onest en toda la interfaz). La paleta parte de Catppuccin Latte (claro) y Mocha (oscuro),
  * con los grises neutralizados (casi sin azul, con un leve tinte violeta) y Mauve como único acento.
  */
 @import './controls.css';
@@ -24,7 +24,6 @@
   --mauve-ring: color-mix(in oklab, var(--mauve) 28%, transparent);
 
   --font-sans: 'Onest Variable', system-ui, sans-serif;
-  --font-display: 'Bricolage Grotesque Variable', var(--font-sans);
 
   --radius: 10px;
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);

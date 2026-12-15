@@ -40,11 +40,9 @@ onMounted(() => {
 
 .status-title {
   max-width: 20ch;
-  font-family: var(--font-display);
   font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.45rem);
-  font-weight: 620;
-  font-variation-settings: 'opsz' 72;
-  line-height: 1.1;
+  font-weight: 650;
+  line-height: 1.15;
   letter-spacing: -0.02em;
   text-wrap: balance;
 }

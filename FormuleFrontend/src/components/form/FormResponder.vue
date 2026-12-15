@@ -123,13 +123,11 @@ function focusQuestion(questionId: QuestionId) {
 }
 
 .responder-title {
-  max-width: 18ch;
-  font-family: var(--font-display);
-  font-size: clamp(2.15rem, 1.4rem + 2.6vw, 3.05rem);
-  font-weight: 640;
-  font-variation-settings: 'opsz' 96;
-  line-height: 1.06;
-  letter-spacing: -0.025em;
+  max-width: 20ch;
+  font-size: clamp(2rem, 1.35rem + 2.3vw, 2.75rem);
+  font-weight: 650;
+  line-height: 1.12;
+  letter-spacing: -0.022em;
   text-wrap: balance;
 }
 
