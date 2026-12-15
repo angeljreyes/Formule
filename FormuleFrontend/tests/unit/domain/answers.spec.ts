@@ -7,7 +7,7 @@ import {
   aScaleQuestion,
   aSingleChoiceQuestion,
   aTextQuestion,
-} from './helpers/builders';
+} from '../helpers/builders';
 
 describe('isAnswered', () => {
   describe('en cualquier tipo de pregunta', () => {

@@ -20,7 +20,7 @@ import {
   cmp,
   deepFreeze,
   or,
-} from './helpers/builders';
+} from '../helpers/builders';
 
 const questions: Question[] = [
   aTextQuestion('name'),

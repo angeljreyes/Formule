@@ -12,7 +12,7 @@ import {
   hideIf,
   or,
   showIf,
-} from './helpers/builders';
+} from '../helpers/builders';
 
 describe('evaluateVisibility', () => {
   it('sin reglas, todas las preguntas son visibles', () => {
