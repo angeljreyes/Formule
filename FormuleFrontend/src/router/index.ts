@@ -4,9 +4,9 @@ const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     // Mientras no exista una portada, la raíz lleva al formulario de prueba.
-    { path: '/', redirect: '/form/demo' },
+    { path: '/', redirect: '/forms/demo' },
     {
-      path: '/form/:id',
+      path: '/forms/:id',
       name: 'form',
       component: () => import('@/views/FormView.vue'),
       props: true,
