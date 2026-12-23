@@ -19,6 +19,7 @@ export { isAnswered } from './answers';
 export { evaluateVisibility, type VisibilityMap } from './visibility';
 export { validateAnswer, type AnswerError, type AnswerErrorCode } from './answerValidation';
 export {
+  validateComparison,
   validateFormDefinition,
   type DefinitionError,
   type DefinitionErrorCode,

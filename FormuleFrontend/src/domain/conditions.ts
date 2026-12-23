@@ -62,6 +62,14 @@ export const OPERATORS_BY_TYPE = {
   date: ['isAnswered', 'isNotAnswered', 'equals', 'before', 'after', 'onOrBefore', 'onOrAfter'],
 } as const satisfies Record<QuestionType, readonly Operator[]>;
 
+/** Operadores de opciones que comparan contra una lista de ids en lugar de un solo id. */
+export const LIST_OPERATORS: ReadonlySet<Operator> = new Set([
+  'in',
+  'notIn',
+  'includesAny',
+  'includesAll',
+]);
+
 /**
  * Valor contra el que se compara la respuesta. Su forma depende del operador y del tipo
  * de la pregunta de origen:

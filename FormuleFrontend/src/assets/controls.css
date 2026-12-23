@@ -142,6 +142,7 @@
   color: var(--on-accent);
   font-weight: 600;
   letter-spacing: 0.005em;
+  text-decoration: none;
   cursor: pointer;
   transition:
     background-color 150ms ease,
@@ -176,4 +177,114 @@
 .link-button:hover {
   color: var(--text);
   text-decoration-color: currentColor;
+}
+
+/* Botón secundario, discreto: solo texto (y quizá un icono) hasta que se apunta a él. */
+.button-quiet {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.25rem;
+  padding: 0.3rem 0.65rem;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--subtext);
+  font-size: 0.875rem;
+  line-height: 1.3;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.button-quiet:hover:not(:disabled) {
+  background: var(--mantle);
+  color: var(--text);
+}
+
+.button-quiet:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.button-quiet--danger:hover:not(:disabled) {
+  background: color-mix(in oklab, var(--red) 10%, transparent);
+  color: var(--red);
+}
+
+/* Solo icono: cuadrado. */
+.button-quiet--icon {
+  justify-content: center;
+  width: 2.25rem;
+  padding: 0;
+}
+
+/* Variante compacta de los campos, para los ajustes del editor. */
+.field--compact {
+  padding: 0.4rem 0.65rem;
+  border-radius: 8px;
+  font-size: 0.9375rem;
+}
+
+select.field {
+  appearance: none;
+  padding-inline-end: 2rem;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--subtext) 50%),
+    linear-gradient(-45deg, transparent 50%, var(--subtext) 50%);
+  background-position:
+    right 1rem center,
+    right 0.7rem center;
+  background-size: 0.3rem 0.3rem;
+  background-repeat: no-repeat;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+/* El menú nativo no hereda los colores del campo en todos los navegadores. */
+select.field option {
+  background: var(--base);
+  color: var(--text);
+}
+
+.field:disabled {
+  border-color: transparent;
+  color: var(--subtext);
+  cursor: default;
+}
+
+/* Campo que se lee como texto hasta que se edita. */
+.field-inline {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0.2rem 0.5rem;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  line-height: inherit;
+  letter-spacing: inherit;
+  transition: background-color 150ms ease;
+}
+
+.field-inline::placeholder {
+  color: var(--overlay);
+  opacity: 1;
+}
+
+.field-inline:hover:not(:disabled) {
+  background: var(--mantle);
+}
+
+.field-inline:focus {
+  outline: none;
+  background: var(--mantle);
+  box-shadow: inset 0 -2px 0 var(--mauve);
+}
+
+.field-inline[aria-invalid='true'] {
+  box-shadow: inset 0 -2px 0 var(--red);
 }

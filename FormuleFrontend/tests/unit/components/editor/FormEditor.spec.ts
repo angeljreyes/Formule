@@ -162,6 +162,27 @@ describe('FormEditor', () => {
       expect(document.activeElement).toBe(getByName(wrapper, 'Opción 2').element);
     });
 
+    it('Retroceso en una opción vacía la elimina y enfoca la anterior', async () => {
+      const { wrapper, current, click } = mountEditor([aSingleChoiceQuestion('q', ['a', 'b'])]);
+      await click('Agregar opción');
+
+      await getByName(wrapper, 'Opción 3').trigger('keydown', { key: 'Backspace' });
+
+      expect(current().questions[0]).toMatchObject({ options: [{ id: 'a' }, { id: 'b' }] });
+      expect(document.activeElement).toBe(getByName(wrapper, 'Opción 2').element);
+    });
+
+    it('un límite de la escala vacío no se guarda y al salir recupera su valor', async () => {
+      const { wrapper } = mountEditor([aScaleQuestion('q')]);
+      const field = getByName(wrapper, 'hasta');
+
+      await field.setValue('');
+      expect(wrapper.emitted('change')).toBeUndefined();
+
+      await field.trigger('blur');
+      expect((field.element as HTMLInputElement).value).toBe('5');
+    });
+
     it('cambia entre selección única y múltiple sin perder las opciones', async () => {
       const { current, click } = mountEditor([aSingleChoiceQuestion('q', ['a', 'b'])]);
 
@@ -323,6 +344,46 @@ describe('FormEditor', () => {
       await openSettings(2, 'b');
 
       await click('Eliminar condición 1');
+
+      expect(current().questions[1]).not.toHaveProperty('visibility');
+    });
+
+    it('señala el error en la condición exacta', async () => {
+      const { question, openSettings } = mountEditor([
+        source(),
+        aTextQuestion('b', {
+          visibility: showIf(and(cmp('a', 'equals', 'yes'), cmp('a', 'equals'))),
+        }),
+      ]);
+      await openSettings(2, 'b');
+
+      const rows = question('b').findAll('ol > li');
+      expect(rows.map((row) => row.text().includes('Completa el valor'))).toEqual([false, true]);
+    });
+
+    it('marca varias opciones y conserva su orden', async () => {
+      const { wrapper, current, openSettings } = mountEditor([
+        source(),
+        aTextQuestion('b', { visibility: showIf(and(cmp('a', 'in', ['no']))) }),
+      ]);
+      await openSettings(2, 'b');
+
+      await getByName(wrapper, '1. Opción yes').setValue(true);
+
+      expect(current().questions[1]?.visibility).toEqual(
+        showIf(and(cmp('a', 'in', ['yes', 'no']))),
+      );
+    });
+
+    it('una regla con grupos anidados no se edita, pero se puede quitar', async () => {
+      const { current, click, openSettings } = mountEditor([
+        source(),
+        aTextQuestion('b', { visibility: showIf(and(or(cmp('a', 'isAnswered')))) }),
+      ]);
+      const panel = await openSettings(2, 'b');
+      expect(queryAllByName(panel, 'Agregar condición')).toEqual([]);
+
+      await click('Quitar regla');
 
       expect(current().questions[1]).not.toHaveProperty('visibility');
     });

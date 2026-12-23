@@ -82,6 +82,7 @@ p {
 
 button,
 input,
+select,
 textarea {
   font: inherit;
   color: inherit;
@@ -94,6 +95,14 @@ textarea {
 :focus-visible {
   outline: 2px solid var(--mauve);
   outline-offset: 3px;
+}
+
+/* Columna central de todas las páginas. */
+.page {
+  width: 100%;
+  max-width: 42rem;
+  margin-inline: auto;
+  padding: clamp(3rem, 9vw, 6.5rem) 1.25rem 6rem;
 }
 
 .visually-hidden {

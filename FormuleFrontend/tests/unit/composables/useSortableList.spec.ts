@@ -85,6 +85,17 @@ describe('useSortableList', () => {
     expect([0, 1, 2].map((index) => list.offsetOf(index))).toEqual([0, 0, 0]);
   });
 
+  it('el elemento no sale de los límites de la lista', () => {
+    const { list } = setup();
+
+    list.start(pointer('pointerdown', 310), 1);
+    window.dispatchEvent(pointer('pointermove', 700));
+    expect(list.offsetOf(1)).toBe(100);
+
+    window.dispatchEvent(pointer('pointermove', 100));
+    expect(list.offsetOf(1)).toBe(-100);
+  });
+
   it('no avisa si queda en el mismo lugar', () => {
     const { list, onMove } = setup();
 

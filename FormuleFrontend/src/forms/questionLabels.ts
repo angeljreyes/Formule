@@ -17,6 +17,14 @@ export const MAX_LABEL_LENGTH = 40;
  * si es largo. "2. ¿Qué sesiones te perdiste?", "3. Sin texto".
  */
 export function numberedLabel(item: { order: number; text: string }): string {
-  void item;
-  throw new Error('No implementado');
+  // Se recorta por caracteres completos, no por unidades UTF-16, para no partir emojis.
+  const characters = [...item.text.trim().replace(/\s+/g, ' ')];
+  const text =
+    characters.length > MAX_LABEL_LENGTH
+      ? `${characters
+          .slice(0, MAX_LABEL_LENGTH - 1)
+          .join('')
+          .trimEnd()}…`
+      : characters.join('');
+  return `${item.order}. ${text || 'Sin texto'}`;
 }
