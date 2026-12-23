@@ -31,3 +31,22 @@ export {
   type Submission,
   type SubmissionAnswer,
 } from './formState';
+export { createForm, createOption, createQuestion, type NewId } from './questionFactory';
+export {
+  convertChoiceQuestion,
+  dependentQuestions,
+  insertOption,
+  insertQuestion,
+  moveQuestion,
+  removeOption,
+  removeQuestion,
+  updateQuestion,
+} from './formEditing';
+export {
+  changeOperator,
+  createComparison,
+  fromFlatRule,
+  operatorArity,
+  toFlatRule,
+  type FlatRule,
+} from './ruleEditing';

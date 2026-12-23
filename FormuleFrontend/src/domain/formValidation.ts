@@ -13,6 +13,7 @@ export type DefinitionErrorCode =
   | 'emptyQuestionText'
   | 'missingOptions'
   | 'duplicateOptionId'
+  | 'emptyOptionText'
   | 'invalidLengthRange'
   | 'invalidSelectionRange'
   | 'invalidScaleRange'

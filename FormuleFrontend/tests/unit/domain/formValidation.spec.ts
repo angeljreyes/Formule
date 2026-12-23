@@ -126,6 +126,25 @@ describe('validateFormDefinition', () => {
       ]);
     });
 
+    it.each<[string, Question]>([
+      ['selección única', aSingleChoiceQuestion('q1')],
+      ['selección múltiple', aMultipleChoiceQuestion('q1')],
+    ])('rechaza cada opción sin texto en una pregunta de %s', (_case, question) => {
+      const blank = {
+        ...question,
+        options: [
+          { id: 'a', text: '', order: 1 },
+          { id: 'b', text: 'Sí', order: 2 },
+          { id: 'c', text: '  ', order: 3 },
+        ],
+      } as Question;
+
+      expect(validateFormDefinition(aForm([blank]))).toEqual([
+        { code: 'emptyOptionText', questionId: 'q1', optionId: 'a' },
+        { code: 'emptyOptionText', questionId: 'q1', optionId: 'c' },
+      ]);
+    });
+
     it('permite repetir ids de opción en preguntas distintas', () => {
       const form = aForm([
         aSingleChoiceQuestion('q1', ['yes', 'no']),
