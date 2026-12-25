@@ -1,4 +1,4 @@
-import { supportsOperator, type Comparison, type Condition } from './conditions';
+import { LIST_OPERATORS, supportsOperator, type Comparison, type Condition } from './conditions';
 import type { Form, OptionId, Question, QuestionId } from './types';
 import { isStringArray, isOnStep, isValidIsoDate } from './values';
 
@@ -13,6 +13,7 @@ export type DefinitionErrorCode =
   | 'emptyQuestionText'
   | 'missingOptions'
   | 'duplicateOptionId'
+  | 'emptyOptionText'
   | 'invalidLengthRange'
   | 'invalidSelectionRange'
   | 'invalidScaleRange'
@@ -100,6 +101,9 @@ function validateQuestion(question: Question): DefinitionError[] {
           errors.push({ code: 'duplicateOptionId', questionId: question.id, optionId: option.id });
         }
         seen.add(option.id);
+        if (option.text.trim() === '') {
+          errors.push({ code: 'emptyOptionText', questionId: question.id, optionId: option.id });
+        }
       }
 
       if (question.type === 'multipleChoice') {
@@ -165,7 +169,11 @@ function validateCondition(
   return code ? [{ code, questionId: owner.id, sourceQuestionId: condition.questionId }] : [];
 }
 
-function validateComparison(
+/**
+ * Problema de una comparación dentro de la regla de `owner`, o `undefined` si es válida. Permite
+ * señalar la condición exacta cuando una regla tiene varias.
+ */
+export function validateComparison(
   comparison: Comparison,
   owner: Question,
   questionsById: ReadonlyMap<QuestionId, Question>,
@@ -181,9 +189,6 @@ function validateComparison(
   if (value === undefined) return 'ruleMissingValue';
   return isValidComparisonValue(source, comparison) ? undefined : 'ruleInvalidValue';
 }
-
-/** Operadores de opciones que comparan contra una lista de ids en lugar de un solo id. */
-const LIST_OPERATORS: ReadonlySet<string> = new Set(['in', 'notIn', 'includesAny', 'includesAll']);
 
 function isValidComparisonValue(source: Question, { operator, value }: Comparison): boolean {
   switch (source.type) {

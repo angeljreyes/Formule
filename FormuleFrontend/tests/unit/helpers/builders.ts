@@ -127,3 +127,9 @@ export function deepFreeze<T>(value: T): T {
   }
   return value;
 }
+
+/** Generador de ids predecibles: `id-1`, `id-2`, ... */
+export function sequentialIds(): () => string {
+  let count = 0;
+  return () => `id-${++count}`;
+}
